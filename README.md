@@ -28,6 +28,7 @@ robots.txt, sitemap.xml, llms.txt                               hakukoneille
 tools/rakenna.py                 kokoaa sivut ja sitemap.xml:n
 tools/julkaise.ps1               julkaisu Domainhotelliin WinSCP:llä
 tools/commitviesti.ps1           automaattinen commit-viesti julkaise.bat:lle
+tools/julkaisu.ps1, julkaisu-vahti.ps1, logo.txt   julkaisu.cmd:n moottori, etäjulkaisun vahti ja VLiNdATA-logo
 Sivutyokalu.bat, tools/sivutyokalu.ps1   päivitystyökalu (ikkuna): hae, esikatsele, julkaise, zip
 tools/asennus/                   työkalun asennus toiselle koneelle ja käyttöohje (OHJE.md, OHJE.pdf)
 package.json, package-lock.json  fonttien ja ikonien versiot (Dependabot), ei julkaista
@@ -94,6 +95,21 @@ Ensimmäisellä kerralla:
 ```
 
 Skripti ei siirrä ylläpitotiedostoja (`tools/`, `.git/`, `README.md`, `CHANGELOG.md`, `*.bat`), eikä `-Poista` koske palvelimen omiin kansioihin (`.well-known/`, `cgi-bin/`). Se varoittaa, jos repossa on tallentamattomia muutoksia. Loki: `%TEMP%\vlindata-julkaisu.log`.
+
+### Julkaisu edistymisnäkymällä `julkaisu.cmd`
+
+Oskarin koneella repon juuressa on `julkaisu.cmd` (ei versionhallinnassa, `.git/info/exclude`). Tuplaklikkaus avaa näkymän, jossa on VLiNdATA Oy -logo ja jokainen vaihe omalla rivillään (pyörivä merkki, palkki, laskuri ja aika). Moottori on `tools/julkaisu.ps1`, logo `tools/logo.txt`.
+
+1. **Tuonti**: repon juuren `*.bundle` (Clauden toimitukset pilvestä), vanhimmasta alkaen.
+2. **Tarkistukset**: versio `js/menu.js`:stä; sama versio pitää olla `tools/rakenna.py`:ssä ja `CHANGELOG.md`:n ylimpänä. Jos versio on jo tagattu ja sivut ovat muuttuneet sen jälkeen, julkaisu pysähtyy ja pyytää nostamaan version.
+3. **GitHub-tila**: `git fetch`; GitHubin uudet commitit (esim. Dependabot) haetaan ensin.
+4. **Koonti**: `python tools/rakenna.py`.
+5. **Tallennus**: commit (`vlindata.fi X.Y.Z: <muutoslokin ensimmäinen kohta>` tai `vlindata.fi: ylläpito (N tiedostoa)`) ja tagi `vX.Y.Z`.
+6. **GitHub**: `git push --follow-tags`.
+7. **Palvelin**: `tools/julkaise.ps1 -Esikatselu`, kysymys "Julkaistaanko palvelimelle? K/E" ja siirto WinSCP:llä.
+8. **Sivu**: odottaa, että https://vlindata.fi/js/menu.js näyttää uuden version.
+
+Valinnat: `julkaisu.cmd -Demo` (kokeilu, mitään ei muuteta), `-NoPush` (ei GitHubia eikä palvelinta), `-Kylla` (palvelimelle kysymättä). Lokit: `%TEMP%\vlindata_fi_julkaisu`. Etäjulkaisu puhelimella: `julkaisu.cmd -AsennaVahti` asentaa ajastetun tehtävän, joka julkaisee, kun Claude kirjoittaa repon juureen `julkaise.pyynto` (tulos `julkaisu-tulos.txt`); poisto `-PoistaVahti`.
 
 ### Pikakomento `julkaise.bat`
 
