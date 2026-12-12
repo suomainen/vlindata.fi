@@ -292,7 +292,6 @@ p { text-wrap: pretty; }
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.brand picture { display: flex; flex: none; }
 .brand img { width: 40px; height: 44px; border-radius: 6px; background: var(--brand-pohja); box-shadow: 0 0 0 3px var(--brand-pohja); }
 .brand small { display: block; font-family: var(--font-teksti); font-weight: 500; font-size: 0.8rem; color: var(--teksti-2); letter-spacing: 0; }
 
@@ -925,7 +924,6 @@ p { text-wrap: pretty; }
 /* 14. 404-sivu ------------------------------------------------------------ */
 .notfound { min-height: calc(100vh - 2 * var(--paneeli-vali)); margin-top: var(--paneeli-vali); display: grid; place-items: center; text-align: center; }
 .notfound__box { max-width: 720px; padding: 28px; padding: clamp(28px, 4vw, 48px); border-radius: var(--kulma-iso); background: rgba(var(--valkoinen-rgb), 0.94); }
-.notfound picture { display: block; }
 .notfound__logo { display: block; width: 72px; margin: 0 auto 20px; border-radius: 10px; background: var(--brand-pohja); box-shadow: 0 0 0 6px var(--brand-pohja); }
 .notfound__code { color: var(--teksti-2); font-weight: 600; letter-spacing: 0.06em; }
 .notfound h1 { margin: 8px 0 16px; }

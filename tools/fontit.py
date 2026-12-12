@@ -6,14 +6,14 @@ joten sivu käyttää vain kiinteitä painoja. Lähteet ovat npm-paketeista
 
 Aja repon juuressa:
     npm install
-    pip install fonttools brotli
+    pip install -r tools/requirements.txt
     python tools/fontit.py
 
 Jos tyyleihin tulee uusi paino, lisää se PAINOT-listaan ja css/fonts.css:ään.
 """
 from pathlib import Path
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
 
 JUURI = Path(__file__).resolve().parent.parent
 PAINOT = {
@@ -24,7 +24,9 @@ PAINOT = {
 for nimi, (lahde, painot) in PAINOT.items():
     src = JUURI / "node_modules" / lahde
     for w in painot:
-        f = instantiateVariableFont(TTFont(src), {"wght": w}, updateFontNames=False)
+        # Päällekkäiset ääriviivat yhdistetään (skia-pathops): vanha Safari (macOS ≤ 10.15, iOS ≤ 13)
+        # piirtää päällekkäisyydet reikinä, esim. pisteenä e-kirjaimen sisällä.
+        f = instantiateVariableFont(TTFont(src), {"wght": w}, updateFontNames=False, overlap=OverlapMode.REMOVE)
         assert "fvar" not in f, "muuttuva akseli jäi tiedostoon"
         f.recalcTimestamp = False   # sama tulos joka ajolla
         f.flavor = "woff2"

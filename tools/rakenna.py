@@ -23,7 +23,7 @@ JUURI = Path(__file__).resolve().parent.parent
 TYOKALUT = JUURI / "tools"
 DOMAIN = "https://vlindata.fi/"
 VUOSI = "2026"
-VERSIO = "2.11.6"   # sama kuin js/menu.js:n SITE_VERSION; nosta molemmat
+VERSIO = "2.11.7"   # sama kuin js/menu.js:n SITE_VERSION; nosta molemmat
 
 # Sisältöturvakäytäntö: sivu saa ladata vain omia tiedostojaan sekä Google Analyticsin
 # ja Microsoft Clarityn (vasta evästehyväksynnän jälkeen, js/consent.js). Uusi ulkoinen
@@ -565,7 +565,7 @@ def header(kieli, avain, root):
   <header class="topbar">
     <div class="topbar__inner">
       <a class="brand" href="{href(root, POLUT['etusivu'][kieli])}" aria-label="{t['brand_label']}">
-        <picture><source srcset="{root}img/vlindata-logo.webp" type="image/webp"><img src="{root}img/vlindata-logo.png" alt="" width="40" height="44"></picture>
+        <img src="{root}img/vlindata-logo.png" alt="" width="40" height="44">
         <span>VLiNdATA Oy<small>{t['brand_small']}</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="paavalikko">

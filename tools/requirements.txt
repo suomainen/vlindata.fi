@@ -2,3 +2,4 @@
 # Asennus: pip install -r tools/requirements.txt
 fonttools==4.67.0
 brotli==1.2.1
+skia-pathops==0.9.2
