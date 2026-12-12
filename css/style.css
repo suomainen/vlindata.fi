@@ -60,11 +60,14 @@
 
   --header-h: 72px;
   --leveys: 1200px;
-  --reuna: clamp(20px, 5vw, 72px);
+  --reuna: 24px; /* vanhat selaimet (ei clamp()); oikea arvo @supports-lohkossa alla */
   --paneeli-vali: 12px;
   --kulma-iso: 28px;
   --kulma: 18px;
   --kulma-pieni: 12px;
+}
+@supports (width: clamp(1px, 1vw, 2px)) {
+  :root { --reuna: clamp(20px, 5vw, 72px); }
 }
 
 /* Tumma ulkoasu Virpin väreillä: vain kun kävijä valitsee sen yläpalkin napista
@@ -132,10 +135,10 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.06; }
-.h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.1; }
+.h1 { font-size: 2.4rem; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.06; }
+.h2 { font-size: 2rem; font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.1; }
 .h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
-.lead { font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.6; }
+.lead { font-size: 1.125rem; font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.6; }
 p { text-wrap: pretty; }
 .flow > * + * { margin-top: 1.1em; }
 .muted { color: var(--teksti-2); }
@@ -168,25 +171,28 @@ p { text-wrap: pretty; }
 .panel--kartta::before {
   content: "";
   position: absolute;
+  top: 0; right: 0; bottom: 0; /* vanhat selaimet (ei inset) */
   inset: 0 0 0 auto;
   z-index: -1;
+  width: 62%; /* vanhat selaimet (ei min()) */
   width: min(62%, 820px);
-  background: url("../img/kartta-salvia.webp") center / cover no-repeat;
+  background: url("../img/kartta-salvia.png") center / cover no-repeat;
   opacity: calc(0.55 * var(--kartta-voimakkuus));
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent);
           mask-image: linear-gradient(to left, #000 35%, transparent);
 }
-.panel--terra-vaalea.panel--kartta::before { background-image: url("../img/kartta-terra.webp"); }
+.panel--terra-vaalea.panel--kartta::before { background-image: url("../img/kartta-terra.png"); }
 /* Vaihtelua: kuvio peilattuna vasemmassa reunassa ja teksti oikealla (Referenssit, Evästeet) */
-.panel--kartta-vasen::before { inset: 0 auto 0 0; transform: scaleX(-1); }
+.panel--kartta-vasen::before { right: auto; left: 0; inset: 0 auto 0 0; transform: scaleX(-1); }
 .panel--metsa.panel--kartta::before {
-  background-image: url("../img/kartta-vaalea.webp");
+  background-image: url("../img/kartta-vaalea.png");
   opacity: 0.09;
 }
 
 .split {
   display: grid;
   grid-template-columns: 1fr;
+  gap: 32px;
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
@@ -286,6 +292,7 @@ p { text-wrap: pretty; }
   letter-spacing: -0.01em;
   text-decoration: none;
 }
+.brand picture { display: flex; flex: none; }
 .brand img { width: 40px; height: 44px; border-radius: 6px; background: var(--brand-pohja); box-shadow: 0 0 0 3px var(--brand-pohja); }
 .brand small { display: block; font-family: var(--font-teksti); font-weight: 500; font-size: 0.8rem; color: var(--teksti-2); letter-spacing: 0; }
 
@@ -373,7 +380,7 @@ p { text-wrap: pretty; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { top: 23px; transform: rotate(-45deg); }
 
 /* 6. Etusivun aloitus ja paneelivalitsin --------------------------------- */
-.hero { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(32px, 4vw, 48px); }
+.hero { padding-top: 48px; padding-top: clamp(48px, 7vw, 96px); padding-bottom: 32px; padding-bottom: clamp(32px, 4vw, 48px); }
 .hero__nosto {
   display: inline-flex;
   align-items: center;
@@ -405,6 +412,7 @@ p { text-wrap: pretty; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  margin-top: 40px;
   margin-top: clamp(40px, 6vw, 72px);
 }
 .chip {
@@ -439,6 +447,7 @@ p { text-wrap: pretty; }
 .card--kartta {
   position: relative;
   overflow: hidden;
+  padding: 28px;
   padding: clamp(28px, 4vw, 44px);
   background: var(--valkoinen);
   isolation: isolate;
@@ -446,9 +455,10 @@ p { text-wrap: pretty; }
 .card--kartta::before {
   content: "";
   position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
   inset: 0;
   z-index: -1;
-  background: url("../img/kartta-salvia.webp") center / cover no-repeat;
+  background: url("../img/kartta-salvia.png") center / cover no-repeat;
   opacity: calc(0.35 * var(--kartta-voimakkuus));
 }
 .stat__ikoni {
@@ -462,9 +472,9 @@ p { text-wrap: pretty; }
   color: var(--valkoinen);
 }
 .stat__ikoni svg { width: 28px; height: 28px; }
-.panel--terra-vaalea .h2 + .quote { margin-top: clamp(32px, 4vw, 48px); }
+.panel--terra-vaalea .h2 + .quote { margin-top: 32px; margin-top: clamp(32px, 4vw, 48px); }
 .quote__lisa { max-width: 46rem; margin-top: 32px; }
-.logos__otsikko { margin-top: clamp(40px, 5vw, 64px); }
+.logos__otsikko { margin-top: 40px; margin-top: clamp(40px, 5vw, 64px); }
 .logos__johdanto { margin-top: 16px; max-width: 46rem; }
 .yritys__tiedot { margin-top: 28px; }
 .founder .lead { color: var(--valkoinen); }
@@ -498,6 +508,7 @@ p { text-wrap: pretty; }
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
+  margin-top: 32px;
   margin-top: clamp(32px, 4vw, 48px);
 }
 .card {
@@ -526,6 +537,7 @@ p { text-wrap: pretty; }
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
+  margin-top: 32px;
   margin-top: clamp(32px, 4vw, 48px);
 }
 .stat {
@@ -537,6 +549,7 @@ p { text-wrap: pretty; }
 .stat:nth-child(3) { background: var(--terra-vaalea); }
 .stat__iso {
   display: block;
+  font: 800 2.6rem/1 var(--font-otsikko);
   font: 800 clamp(2.6rem, 5vw, 3.6rem)/1 var(--font-otsikko);
   letter-spacing: -0.03em;
   margin-bottom: 12px;
@@ -552,6 +565,7 @@ p { text-wrap: pretty; }
 .quote__mark { display: block; width: 56px; height: 56px; color: var(--terra-tumma); margin-bottom: 16px; }
 .quote__mark svg { width: 100%; height: 100%; }
 .quote blockquote p {
+  font: 700 1.6rem/1.25 var(--font-otsikko);
   font: 700 clamp(1.6rem, 3.4vw, 2.8rem)/1.25 var(--font-otsikko);
   letter-spacing: -0.02em;
 }
@@ -601,6 +615,7 @@ p { text-wrap: pretty; }
 .form {
   display: grid;
   gap: 18px;
+  padding: 24px;
   padding: clamp(24px, 3vw, 36px);
   border-radius: var(--kulma-iso);
   background: var(--pinta);
@@ -630,7 +645,7 @@ p { text-wrap: pretty; }
 .form .btn { justify-self: start; }
 
 /* 11. Alasivujen otsikko-osa ja sisältö ---------------------------------- */
-.page-hero { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
+.page-hero { padding-top: 48px; padding-top: clamp(48px, 7vw, 96px); padding-bottom: 48px; padding-bottom: clamp(48px, 7vw, 96px); }
 .page-hero .h1 { max-width: 22ch; }
 .page-hero .lead { margin-top: 24px; max-width: 46rem; }
 .page-hero .lead + p { margin-top: 14px; max-width: 46rem; }
@@ -647,10 +662,10 @@ p { text-wrap: pretty; }
 .page-content {
   padding: clamp(56px, 8vw, 104px) var(--reuna);
 }
-.page-content > .wrap > * + * { margin-top: clamp(48px, 7vw, 88px); }
+.page-content > .wrap > * + * { margin-top: 48px; margin-top: clamp(48px, 7vw, 88px); }
 .block { display: grid; grid-template-columns: 1fr; gap: 16px 48px; }
 .block > * { min-width: 0; }
-.block .h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.block .h2 { font-size: 1.7rem; font-size: clamp(1.7rem, 3vw, 2.4rem); }
 .block .prose { max-width: 44rem; }
 .prose > * + * { margin-top: 1em; }
 .prose > .tietosuoja__otsikko { margin-top: 2em; }
@@ -714,11 +729,11 @@ p { text-wrap: pretty; }
 
 /* Referenssit: tapauskuvaus ja aikajana */
 .tapaus__otsikko { max-width: 52rem; }
-.tapaus__otsikko .h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+.tapaus__otsikko .h2 { font-size: 1.8rem; font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
 .tapaus__otsikko .h2 + .lead { margin-top: 28px; }
 .tapaus__otsikko .lead + p { margin-top: 16px; }
 .tapaus__osa { max-width: 52rem; }
-.tapaus__vali { font-size: clamp(1.35rem, 2vw, 1.6rem); margin-bottom: 24px; }
+.tapaus__vali { font-size: 1.35rem; font-size: clamp(1.35rem, 2vw, 1.6rem); margin-bottom: 24px; }
 .aikajana { position: relative; display: grid; gap: 28px; padding-left: 36px; }
 .aikajana::before {
   content: "";
@@ -759,6 +774,7 @@ p { text-wrap: pretty; }
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px 56px;
+  padding: 28px;
   padding: clamp(28px, 4vw, 52px);
   border-radius: var(--kulma-iso);
   background: var(--vihrea-vaalea);
@@ -769,7 +785,7 @@ p { text-wrap: pretty; }
 .palvelu__otsikko { display: grid; align-content: start; gap: 14px; }
 .palvelu__nro { font: 700 0.9rem/1 var(--font-otsikko); letter-spacing: 0.04em; color: var(--teksti-2); }
 .palvelu .card__icon { margin-bottom: 0; }
-.palvelu .h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.palvelu .h2 { font-size: 1.6rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .palvelu .prose { max-width: 44rem; }
 .palvelut--raportit { margin-top: 28px; }
 .palvelu__nimi { font: 800 1.35rem/1.25 var(--font-otsikko); letter-spacing: -0.01em; }
@@ -781,7 +797,7 @@ p { text-wrap: pretty; }
   color: var(--valkoinen);
   font: 700 0.88rem/1.4 var(--font-otsikko);
 }
-.palvelu__kysymys { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.3; }
+.palvelu__kysymys { font-size: 1.3rem; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.3; }
 .palvelu .prose .btn { margin-top: 8px; }
 
 .steps--kuvaus { margin-top: 28px; }
@@ -791,11 +807,12 @@ p { text-wrap: pretty; }
 .steps--kuvaus p { grid-column: 2; margin-top: 0; color: var(--teksti-2); max-width: 60rem; }
 
 .callout {
+  padding: 24px;
   padding: clamp(24px, 3vw, 36px);
   border-radius: var(--kulma-iso);
   background: var(--hiekka);
 }
-.callout .h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+.callout .h2 { font-size: 1.6rem; font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
 .callout p { margin-top: 12px; max-width: 46rem; }
 
 /* 12. Valikon evästelinkit ja versio (sivulla ei ole erillistä alatunnistetta) */
@@ -907,8 +924,9 @@ p { text-wrap: pretty; }
 
 /* 14. 404-sivu ------------------------------------------------------------ */
 .notfound { min-height: calc(100vh - 2 * var(--paneeli-vali)); margin-top: var(--paneeli-vali); display: grid; place-items: center; text-align: center; }
-.notfound__box { max-width: 720px; padding: clamp(28px, 4vw, 48px); border-radius: var(--kulma-iso); background: rgba(var(--valkoinen-rgb), 0.94); }
-.notfound__logo { width: 72px; margin: 0 auto 20px; border-radius: 10px; background: var(--brand-pohja); box-shadow: 0 0 0 6px var(--brand-pohja); }
+.notfound__box { max-width: 720px; padding: 28px; padding: clamp(28px, 4vw, 48px); border-radius: var(--kulma-iso); background: rgba(var(--valkoinen-rgb), 0.94); }
+.notfound picture { display: block; }
+.notfound__logo { display: block; width: 72px; margin: 0 auto 20px; border-radius: 10px; background: var(--brand-pohja); box-shadow: 0 0 0 6px var(--brand-pohja); }
 .notfound__code { color: var(--teksti-2); font-weight: 600; letter-spacing: 0.06em; }
 .notfound h1 { margin: 8px 0 16px; }
 .notfound h1 .en { display: block; margin-top: 8px; font-size: max(0.45em, 1.15rem); font-weight: 600; color: var(--teksti-2); }
@@ -1100,18 +1118,19 @@ html.hz-on { scroll-behavior: auto; } /* JS päättää pehmeästä vierityksest
   flex: none;
   max-width: none;
   margin: auto 0;
+  padding: 32px 32px calc(32px + 48px) calc(50px + 16px);
   padding: clamp(32px, 5vh, 64px) clamp(32px, 4vw, 72px) calc(clamp(32px, 5vh, 64px) + 48px) calc(50px + clamp(16px, 2vw, 40px));
   opacity: clamp(0, calc((var(--hz-paino, 1) - 0.35) * 2.2), 1);
   will-change: transform;
 }
 .hz-on .hz .panel > .wrap.split { display: grid; }
 .hz-on .hz .chips { display: none; }
-.hz-on .hz .h1 { font-size: clamp(2.3rem, min(3.6vw, 6.4vh), 3.8rem); }
-.hz-on .hz .h2 { font-size: clamp(1.9rem, min(3.2vw, 5.6vh), 3rem); }
+.hz-on .hz .h1 { font-size: 2.3rem; font-size: clamp(2.3rem, min(3.6vw, 6.4vh), 3.8rem); }
+.hz-on .hz .h2 { font-size: 1.9rem; font-size: clamp(1.9rem, min(3.2vw, 5.6vh), 3rem); }
 .hz-on .hz .hero__text .h1 { max-width: 18ch; }
 .hz-on .hz .hero__nosto { margin-bottom: 18px; }
 /* Tiivistys vaakatilassa, jotta paneelit mahtuvat näkymään ilman sisäistä vieritystä */
-.hz-on .hz .lead { font-size: clamp(1.05rem, 1.25vw, 1.2rem); }
+.hz-on .hz .lead { font-size: 1.05rem; font-size: clamp(1.05rem, 1.25vw, 1.2rem); }
 .hz-on .hz .flow > * + * { margin-top: 0.8em; }
 .hz-on .hz .h2 + .flow,
 .hz-on .hz .h2 + .stats { margin-top: 18px; }
@@ -1130,13 +1149,14 @@ html.hz-on { scroll-behavior: auto; } /* JS päättää pehmeästä vierityksest
 .hz-on #referenssit > .wrap {
   display: grid;
   grid-template-columns: 6fr 5fr;
+  column-gap: 32px;
   column-gap: clamp(32px, 4vw, 64px);
   align-items: start;
 }
 .hz-on #referenssit > .wrap > .hero__nosto,
 .hz-on #referenssit > .wrap > .h2 { grid-column: 1 / -1; }
 .hz-on #referenssit .quote { grid-column: 1; grid-row: 3 / span 4; margin-top: 28px; }
-.hz-on #referenssit .quote blockquote p { font-size: clamp(1.4rem, 2.1vw, 2.1rem); }
+.hz-on #referenssit .quote blockquote p { font-size: 1.4rem; font-size: clamp(1.4rem, 2.1vw, 2.1rem); }
 .hz-on #referenssit .quote__lisa,
 .hz-on #referenssit .logos__otsikko,
 .hz-on #referenssit .logos,
@@ -1159,7 +1179,7 @@ html.hz-on { scroll-behavior: auto; } /* JS päättää pehmeästä vierityksest
 .hz-on #yhteys .form__note { font-size: 0.85rem; line-height: 1.5; }
 .hz-on #yhteys .field { gap: 4px; }
 /* Ilmaisin on vasemmassa alakulmassa lyhyemmän sarakkeen alla, joten lomake saa käyttää alareunan */
-.hz-on #yhteys > .wrap { padding-bottom: clamp(32px, 5vh, 64px); }
+.hz-on #yhteys > .wrap { padding-bottom: 32px; padding-bottom: clamp(32px, 5vh, 64px); }
 .hz-on #yhteys .contact-name { margin-top: 20px; }
 .hz-on #yhteys .contact-list { gap: 8px; margin-top: 16px; }
 .hz-on .hz .hero__image img,
@@ -1173,6 +1193,7 @@ html.hz-on { scroll-behavior: auto; } /* JS päättää pehmeästä vierityksest
 /* Suljetun paneelin kaista: numero ja nimi pystyssä */
 .hz-on .hz__kaista {
   position: absolute;
+  top: 0; bottom: 0; left: 0;
   inset: 0 auto 0 0;
   z-index: 2;
   display: flex;
@@ -1214,4 +1235,22 @@ html.hz-on { scroll-behavior: auto; } /* JS päättää pehmeästä vierityksest
   pointer-events: none;
 }
 .hz__palkki { position: relative; width: 120px; height: 4px; border-radius: 4px; background: var(--viiva); overflow: hidden; }
-.hz__palkki span { position: absolute; inset: 0; background: var(--terra); transform-origin: left; transform: scaleX(0); }
+.hz__palkki span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--terra); transform-origin: left; transform: scaleX(0); }
+
+/* Vanhat selaimet ilman clamp()-tukea (Chrome < 79, Safari < 13.1, Edge 18): kiinteät koot leveille näytöille,
+   jotta otsikot eivät jää pienimpään kokoonsa. Uudet selaimet ohittavat tämän lohkon. */
+@supports not (width: clamp(1px, 1vw, 2px)) {
+  @media (min-width: 700px) {
+    .h1 { font-size: 3.2rem; }
+    .h2 { font-size: 2.6rem; }
+    .lead { font-size: 1.2rem; }
+    .block .h2, .tapaus__otsikko .h2 { font-size: 2.1rem; }
+    .palvelu .h2, .callout .h2 { font-size: 1.9rem; }
+  }
+  @media (min-width: 1100px) {
+    .h1 { font-size: 4.2rem; }
+    .h2 { font-size: 3.1rem; }
+    .block .h2, .tapaus__otsikko .h2 { font-size: 2.4rem; }
+    .palvelu .h2, .callout .h2 { font-size: 2.2rem; }
+  }
+}

@@ -4,6 +4,10 @@ Sivuston versio näkyy puhelimen valikossa ja Evästeet-sivulla. Versio on mää
 
 Numerointi: **pää.osa.korjaus**. Kokonaan uusi ulkoasu tai rakenne nostaa pääversiota, uusi sivu tai osio osaversiota ja pieni korjaus korjausversiota.
 
+## 2.11.6
+
+- Vanhojen selainten tuki (BrowserStack-tarkistus): logo myös PNG:nä (Safari < 14 ei näytä WebP:tä), karttakuviot PNG:nä ja `inset`/`min()`-varamääritykset, `clamp()`-koille varakoot ja vanhoille selaimille kiinteät otsikkokoot leveillä näytöillä. Uusissa selaimissa ulkoasu ei muutu.
+
 ## 2.11.5
 
 - Ruotsiksi Virpin titteli GIS-specialist (alan käytäntö, esim. Gispo).

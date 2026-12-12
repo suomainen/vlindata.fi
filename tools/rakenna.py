@@ -23,7 +23,7 @@ JUURI = Path(__file__).resolve().parent.parent
 TYOKALUT = JUURI / "tools"
 DOMAIN = "https://vlindata.fi/"
 VUOSI = "2026"
-VERSIO = "2.11.5"   # sama kuin js/menu.js:n SITE_VERSION; nosta molemmat
+VERSIO = "2.11.6"   # sama kuin js/menu.js:n SITE_VERSION; nosta molemmat
 
 # Sisältöturvakäytäntö: sivu saa ladata vain omia tiedostojaan sekä Google Analyticsin
 # ja Microsoft Clarityn (vasta evästehyväksynnän jälkeen, js/consent.js). Uusi ulkoinen
@@ -450,7 +450,7 @@ def jsonld(kieli, avain):
         },
         {
             "@type": "Organization", "@id": DOMAIN + "#organization", "name": "VLiNdATA Oy",
-            "url": DOMAIN, "logo": DOMAIN + "img/vlindata-logo.webp", "image": DOMAIN + "img/og-kuva.jpg",
+            "url": DOMAIN, "logo": DOMAIN + "img/vlindata-logo.png", "image": DOMAIN + "img/og-kuva.jpg",
             "description": kuvaus_org, "email": "virpi@vlindata.fi", "telephone": "+358443012471",
             "areaServed": {"@type": "Country", "name": "Finland"},
             "identifier": {"@type": "PropertyValue", "propertyID": "Y-tunnus", "value": "3410053-6"},
@@ -565,7 +565,7 @@ def header(kieli, avain, root):
   <header class="topbar">
     <div class="topbar__inner">
       <a class="brand" href="{href(root, POLUT['etusivu'][kieli])}" aria-label="{t['brand_label']}">
-        <img src="{root}img/vlindata-logo.webp" alt="" width="40" height="44">
+        <picture><source srcset="{root}img/vlindata-logo.webp" type="image/webp"><img src="{root}img/vlindata-logo.png" alt="" width="40" height="44"></picture>
         <span>VLiNdATA Oy<small>{t['brand_small']}</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="paavalikko">
